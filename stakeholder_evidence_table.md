@@ -9,6 +9,10 @@
 | Lawrence Bennett (SN-007) | "We have cases sitting in 'awaiting callback' status for months because the promised date was never recorded." | Missed follow-up | Cases stall for months and recovery is delayed. | High (matches SN-053 and SN-118) | — |
 | Dr Louis Sinclair, Service Design Lead (SN-053) | "Cases get stuck in 'pending callback' status indefinitely because the callback date is never enforced." | Missed follow-up | Same as above | High | — |
 | Amina Rahman, Head of Debt Recovery Ops (SN-118) | "Cases get stuck in 'pending callback' status indefinitely because the callback date is never enforced." | Missed follow-up | Same as above | High | — |
+| Priya Nair, Operations Manager (SN-003) | "Simple cases that could be resolved in minutes take days because they get stuck in the wrong queue." | Delay from queueing | Minutes of work become days of elapsed time. | High (matches SN-029, SN-057) | — |
+| Barry Skinner, Operations Analyst (SN-029) | "Straightforward cases get delayed because they are queued behind complex ones with no priority logic." | Delay from queueing | Same as above | High | — |
+| Sylvia Turner, Operations Analyst (SN-057) | "Complex and simple cases get mixed together in the same queue, which slows everything down." | Delay from queueing | Same as above | High | — |
+| Lawrence Bennett (SN-052) | "If we can reduce the time between identifying a payment opportunity and making contact, we win." | Delay to first contact | Faster contact leads to more recovery. | Medium | Shorten the time from spotting an opportunity to contacting the customer |
 
 2. Duplicated work and repeat contacts
 
@@ -53,5 +57,9 @@
 #### Caveats
 
 The notes give almost no hours-per-week or £ figures, so "business impact" is mostly qualitative. Where a number exists, I've used it and named the source.
-Some quotes appear word for word under different people (for example SN-040 and SN-105). I counted them as corroboration, but they may be copy-paste artefacts. Some rows have no name or role, and Lawrence Bennett appears as both Finance Analyst and Collections Representative.
+
+Some quotes appear word for word under different people (for example SN-040 and SN-105). I counted them as consensus among teams and valid data, but they may be copy-paste artefacts. 
+
+Some rows have no name or role, and Lawrence Bennett appears as both Finance Analyst and Collections Representative.
+
 No interviewee proposes a concrete fix in most rows, so "suggested fix" is "—" unless a fix is actually stated.
