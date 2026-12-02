@@ -28,3 +28,16 @@ Question: "What are the most common client interactions?"
 What's good about it: Finds high-volume work
 
 Refined question: "What share of CR contacts are new bookings, reschedules, treatment updates or complaints, and which follow a predictable pattern?" (points to what could be automated, and to Mitzi's actual workload)"
+
+### Grouping evidence from stakeholder_interview_notes.csv
+
+Group the interview notes and highlight evidence into related groups by recurring theme.
+
+Such themes can include:
+
+- duplicated work
+- delayed or missed follow-up
+- poor account-status visibility
+- customer friction
+- lack of confidence in the numbers
+- change resistance or distrust
