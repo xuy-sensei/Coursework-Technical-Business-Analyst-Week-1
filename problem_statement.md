@@ -2,7 +2,7 @@
 
 The business manages delinquent accounts using emails, spreadsheets, and local workarounds. This creates three problems: representatives update statuses inconsistently based on memory, managers can't see which follow-ups happened, and customers receive repeated calls.
 
-As account volumes grow, manual tracking fails. A centralized system that tracks each follow-up and blocks duplicate calls will let reps focus on outcomes instead of data entry.
+With 50+ agents working over 100k+ accounts, manual tracking fails. Follow-ups are missed, customers are contacted repeatedly for the same account, and representatives spend time on data entry and reconciliation instead of outcomes. This delayed, inconsistent recovery contributes to an estimated 15% revenue loss, and the gap widens as account volumes grow.
 
 ### Notes
 

@@ -13,3 +13,18 @@ As a new analyst recently brought on the Smart-Recovery initiative, your aim thi
 - Map the current spreadsheet-heavy recovery workflow and expose where it breaks at scale
 - Quantify baseline operational pain using source data and transparent assumptions
 - Rank automation opportunities so Legacy Trust can identify the strongest Phase 1 value case
+
+### Example Discovery Questions
+
+Question: "What data is collected in feedback?"
+
+What's good about it: Points at a data source
+
+Refined question: "How many feedback responses came in over the last 6 months, which fields do they capture, and how was the 20% 'scheduling' figure worked out? Could feedback be linked to cases in future?" (tests the base behind the headline number and flags the anonymity gap)"
+
+
+Question: "What are the most common client interactions?"
+
+What's good about it: Finds high-volume work
+
+Refined question: "What share of CR contacts are new bookings, reschedules, treatment updates or complaints, and which follow a predictable pattern?" (points to what could be automated, and to Mitzi's actual workload)"
