@@ -9,7 +9,7 @@ Inputs for the ROI model in [ROI_model_reqs.md](./ROI_model_reqs.md). Observed f
 | Spreadsheet reconciliation time | SS-03, PF-02 | Yes: `spreadsheet_reconcile` activities and minutes | Same tracker query, since the activity should disappear |
 | Follow-ups with no date, or late | SS-03, PF-01 | Yes: blank `next_follow_up_date`; next activity after the due date | Same two checks. Needs consistent date formats. |
 | Re-contact on the same day or by 2+ reps | SS-01, SS-02 | Yes: same-day activities per account; `duplicate_check_flag` | Same checks, once contacts sit in one record |
-| Share of journeys completed without a rep | SS-02 to SS-05 | Yes: portal journey outcomes | Same funnel on live portal events |
+| Time spent on activities flagged as duplicates | SS-01, SS-02, PF-02 | Yes: `duplicate_check_flag` = Y and `minutes_spent` | Same query once contacts sit in one record |
 | Minutes per straightforward case | SS-04 | Partly: tracker has minutes per activity, not per case (FA-04 is an estimate) | Needs a case-level time measure to be added |
 | Monthly recoveries (uplift) | SS-03, SS-04 | No: only the finance baseline (FA-09) exists | Finance monthly figure, compared with a control group |
 | Inconsistent statuses | PF-02 | Yes: spellings and blanks in `current_status` | Count of distinct status codes should fall to the agreed list |
@@ -22,7 +22,7 @@ Inputs for the ROI model in [ROI_model_reqs.md](./ROI_model_reqs.md). Observed f
 | B-02 | Time spent on spreadsheet reconciliation | 219 (1,458 activities, 19% of 1,153.8 logged hours) | hours in sample period | Tracker: `activity_type` = `spreadsheet_reconcile`, sum of `minutes_spent` | Medium |
 | B-03 | Activities with no follow-up date | 1,465 of 9,890 (14.8%); 192 of 1,195 promises to pay (16%) | activities | Tracker: blank `next_follow_up_date`. Compare FA-06 (14%). | Medium |
 | B-04 | Accounts with 2+ activities on the same day | 441 of 3,214 (13.7%) | accounts | Tracker: count by `account_id` and `activity_date` | Medium |
-| B-05 | Portal journeys completed without a representative | 1,147 of 2,541 (45%); 1,201 (47%) routed to a rep, 193 (8%) abandoned | journeys | `smart_recovery_portal_events.csv`: last step per `journey_id` | Medium |
+| B-05 | Time spent on activities flagged as duplicates | 230 (2,020 activities, 20% of logged hours, across 1,531 accounts) | hours in sample period | Tracker: `duplicate_check_flag` = Y, sum of `minutes_spent`. May overlap B-02 and B-04, so don't add them together. | Medium |
 
 ## Assumptions
 
