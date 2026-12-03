@@ -1,4 +1,4 @@
-2# Pain point register
+# Pain point register
 
 This is the full list behind the as-is map, [as-is-process-map.bpmn](./camunda_instructions/as-is-process/as-is-process-map.bpmn). There are **18 pain points (PP-01 to PP-18)**. The map shows the top six so it stays legible. The other twelve live here, and every one has an opportunity route so the ranking can reference all 18.
 

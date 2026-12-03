@@ -1,0 +1,42 @@
+# ROI baseline and assumptions
+
+Inputs for the ROI model in [ROI_model_reqs.md](./ROI_model_reqs.md). Observed facts (baseline) are kept apart from assumptions. Tracker figures come from `recovery_activity_tracker.csv`, which covers 3,214 accounts from 1 Jan to 7 Mar 2026 (about 9.5 weeks). It is a sample, so treat counts as indicative and don't scale them to the full book yet.
+
+## What would change, and can we measure it?
+
+| Fact that would change | Opportunity | Measured now | Re-measure after launch |
+|---|---|---|---|
+| Spreadsheet reconciliation time | SS-03, PF-02 | Yes: `spreadsheet_reconcile` activities and minutes | Same tracker query, since the activity should disappear |
+| Follow-ups with no date, or late | SS-03, PF-01 | Yes: blank `next_follow_up_date`; next activity after the due date | Same two checks. Needs consistent date formats. |
+| Re-contact on the same day or by 2+ reps | SS-01, SS-02 | Yes: same-day activities per account; `duplicate_check_flag` | Same checks, once contacts sit in one record |
+| Share of journeys completed without a rep | SS-02 to SS-05 | Yes: portal journey outcomes | Same funnel on live portal events |
+| Minutes per straightforward case | SS-04 | Partly: tracker has minutes per activity, not per case (FA-04 is an estimate) | Needs a case-level time measure to be added |
+| Monthly recoveries (uplift) | SS-03, SS-04 | No: only the finance baseline (FA-09) exists | Finance monthly figure, compared with a control group |
+| Inconsistent statuses | PF-02 | Yes: spellings and blanks in `current_status` | Count of distinct status codes should fall to the agreed list |
+
+## Baseline inputs (observed)
+
+| ID | input | value | unit | source | confidence |
+|---|---|---|---|---|---|
+| B-01 | Monthly recovery baseline | 8,000,000 | GBP per month | FA-09 (finance workbook) | Medium |
+| B-02 | Time spent on spreadsheet reconciliation | 219 (1,458 activities, 19% of 1,153.8 logged hours) | hours in sample period | Tracker: `activity_type` = `spreadsheet_reconcile`, sum of `minutes_spent` | Medium |
+| B-03 | Activities with no follow-up date | 1,465 of 9,890 (14.8%); 192 of 1,195 promises to pay (16%) | activities | Tracker: blank `next_follow_up_date`. Compare FA-06 (14%). | Medium |
+| B-04 | Accounts with 2+ activities on the same day | 441 of 3,214 (13.7%) | accounts | Tracker: count by `account_id` and `activity_date` | Medium |
+| B-05 | Portal journeys completed without a representative | 1,147 of 2,541 (45%); 1,201 (47%) routed to a rep, 193 (8%) abandoned | journeys | `smart_recovery_portal_events.csv`: last step per `journey_id` | Medium |
+
+## Assumptions
+
+| ID | assumption | value | unit | source | confidence |
+|---|---|---|---|---|---|
+| A-01 | Representative hourly cost | 22 | GBP per hour | FA-01 (finance workbook) | High |
+| A-02 | Share of cases that are straightforward | 38 (38% in FA-03) | % of cases | FA-03. The export flags 2,516 of 3,246 accounts (78%) as `self_service_candidate`, so test this one. | Medium |
+| A-03 | Time saved per straightforward case | 8 (18 minutes today, 10 target) | minutes | FA-04 and FA-05. The 10-minute figure is a target, not a measured result. | Medium |
+| A-04 | Recovery uplift from promise capture (SS-03) | 2.5 (4% for plan selection in FA-07) | % of monthly recoveries | FA-08 (finance estimate). Keep separate from hard savings and test low, base and high. | Low |
+| A-05 | Build cost, medium complexity | 85,000 (FA-12 high complexity is blank, so size it relatively) | GBP | FA-11 (product delivery estimate) | Medium |
+| A-06 | Build time and ramp-up | 3 build months, then 50% of benefit in months 4 to 6 and 100% after | months, % of benefit | Own estimate, using Daniel's phased-ramp answer. Discounting skipped at 12 months. | Low |
+
+## Notes
+
+- **Testing the 15% revenue loss:** the tracker supports two proxies, missing follow-up dates (B-03) and follow-ups where the next activity came after the due date. In the sample, that second check holds for 2,761 of 5,684 follow-ups (49%), far above FA-06's 14%. Neither proxy links to recovered £, so the 15% stays a hypothesis.
+- **Hard savings vs capacity:** B-02 and A-03 free staff time, not cash. Per Daniel, show them as "capacity released" unless overtime, agency or avoided hires leave the cost base.
+- **Compliance:** 519 accounts (16%) carry `risk_flag` = Y. Flag them in a notes column and keep them out of self-service volumes rather than modelling them.
