@@ -2,7 +2,6 @@
 
 This compares the pain points (PP-xx) behind each self-service candidate (SS-xx) on the as-is map, [as-is-process-map.bpmn](./as-is-process-map.bpmn), from three points of view.
 
-The customer column is inferred from staff notes and the activity tracker. No interviewee is a customer, so validate it with a customer-facing stakeholder.
 
 | SS candidate (pain points) | Customer | Representative | Team leader / manager |
 |---|---|---|---|
@@ -13,7 +12,7 @@ The customer column is inferred from staff notes and the activity tracker. No in
 | **SS-05** Online payment with instant confirmation (PP-14) | Most don't know they can pay online (SN-017). Promises and payments are treated the same, which is confusing (SN-112). | A small payment reclassifies the case and loses its history (SN-044). | "Resolved" in one system can be "in progress" in another (SN-015). Finance doesn't trust the activity data (SN-070). |
 | **SS-06** Reminder that points to self-service (PP-07) | Contacted at arbitrary moments, with no pointer to a way to handle it themselves. | Works through accounts in no strategic order, with no timing logic (SN-077, SN-033). | The contact strategy is reactive. People are contacted mainly when collections escalates them (SN-045). |
 
-## What stands out
+## Key points
 
 - **Customers:** they lack information (what they owe, what was agreed, how to pay), and the process makes them chase.
 - **Representatives:** they absorb the manual work: checking, re-keying and repeat calls.
