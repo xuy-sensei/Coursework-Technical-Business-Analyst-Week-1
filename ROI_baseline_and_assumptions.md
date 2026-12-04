@@ -19,10 +19,10 @@ Inputs for the ROI model in [ROI_model_reqs.md](./ROI_model_reqs.md). Observed f
 | ID | input | value | unit | source | confidence |
 |---|---|---|---|---|---|
 | B-01 | Monthly recovery baseline | 8,000,000 | GBP per month | FA-09 (finance workbook) | Medium |
-| B-02 | Time spent on spreadsheet reconciliation | 219 (1,458 activities, 19% of 1,153.8 logged hours) | hours in sample period | Tracker: `activity_type` = `spreadsheet_reconcile`, sum of `minutes_spent` | Medium |
+| B-02 | Time spent on spreadsheet reconciliation | 101 (218.7 hours over the sample period; 1,458 activities, 19% of 1,153.8 logged hours) | hours per month | Tracker: `activity_type` = `spreadsheet_reconcile`, sum of `minutes_spent`, divided by 2.17 months (66 days, 1 Jan to 7 Mar 2026) | Medium |
 | B-03 | Activities with no follow-up date | 1,465 of 9,890 (14.8%); 192 of 1,195 promises to pay (16%) | activities | Tracker: blank `next_follow_up_date`. Compare FA-06 (14%). | Medium |
 | B-04 | Accounts with 2+ activities on the same day | 441 of 3,214 (13.7%) | accounts | Tracker: count by `account_id` and `activity_date` | Medium |
-| B-05 | Time spent on activities flagged as duplicates | 230 (2,020 activities, 20% of logged hours, across 1,531 accounts) | hours in sample period | Tracker: `duplicate_check_flag` = Y, sum of `minutes_spent`. May overlap B-02 and B-04, so don't add them together. | Medium |
+| B-05 | Time spent on activities flagged as duplicates | 106 (230.1 hours over the sample period; 2,020 activities, 20% of logged hours, across 1,531 accounts) | hours per month | Tracker: `duplicate_check_flag` = Y, sum of `minutes_spent`, divided by 2.17 months. Overlaps B-02 (1,054 activities, 156.9 hours in the sample, about 72 hours per month) and may overlap B-04, so don't add them together. | Medium |
 
 ## Assumptions
 
@@ -38,5 +38,6 @@ Inputs for the ROI model in [ROI_model_reqs.md](./ROI_model_reqs.md). Observed f
 ## Notes
 
 - **Testing the 15% revenue loss:** the tracker supports two proxies, missing follow-up dates (B-03) and follow-ups where the next activity came after the due date. In the sample, that second check holds for 2,761 of 5,684 follow-ups (49%), far above FA-06's 14%. Neither proxy links to recovered £, so the 15% stays a hypothesis.
+- **B-02 and B-05 double-count:** the two are not mutually exclusive. 1,054 of the 1,458 `spreadsheet_reconcile` activities (72%) are also flagged `duplicate_check_flag` = Y. Only `spreadsheet_reconcile` and `status_check` activities carry the flag. Combined unique time is about 292 hours in the sample (about 135 per month): 218.7 + 230.1 − 156.9. Value either B-02 or B-05 per benefit, or the union, never the sum.
 - **Hard savings vs capacity:** B-02 and A-03 free staff time, not cash. Per Daniel, show them as "capacity released" unless overtime, agency or avoided hires leave the cost base.
 - **Compliance:** 519 accounts (16%) carry `risk_flag` = Y. Flag them in a notes column and keep them out of self-service volumes rather than modelling them.
