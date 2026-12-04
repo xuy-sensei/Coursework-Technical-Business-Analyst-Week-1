@@ -34,7 +34,7 @@ Inputs for the ROI model in [ROI_model_reqs.md](./ROI_model_reqs.md). Observed f
 | A-04 | Recovery uplift from promise capture | 2.5 | % of monthly recoveries | FA-08 (estimate) | Low |
 | A-05 | Build cost, medium complexity | 85,000 | GBP | FA-11 | Medium |
 | A-06 | Build cost, low complexity | 45,000 | GBP | FA-10 | Medium |
-| A-07 | Build cost, high complexity | 90,000 | GBP | Estimation | Low |
+| A-07 | Build cost, high complexity | 170,000 | GBP | Estimation | Low |
 | A-08 | Running cost | 20 | % of build cost per year | Estimation, years 1 to 3 | Low |
 
 ## Notes

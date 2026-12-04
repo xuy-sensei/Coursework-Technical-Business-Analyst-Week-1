@@ -11,10 +11,10 @@ Basis: year 1 = 3 build months, then 50% of benefit in months 4 to 6 and 100% af
 | SS-01 Contact and promise status check | 85,000 | 17,000 | 102,000 |
 | SS-02 Balance and status lookup | 85,000 | 17,000 | 102,000 |
 | SS-03 Promise-to-pay capture with date | 85,000 | 17,000 | 102,000 |
-| SS-04 Plan selection for straightforward cases | 90,000 | 18,000 | 108,000 |
-| SS-05 Online payment with instant confirmation | 90,000 | 18,000 | 108,000 |
+| SS-04 Plan selection for straightforward cases | 170,000 | 34,000 | 204,000 |
+| SS-05 Online payment with instant confirmation | 170,000 | 34,000 | 204,000 |
 
-Build: A-05 (85,000) for medium effort; SS-04 and SS-05 use the high-complexity estimate A-07 (90,000), because FA-12 is blank. Running = A-08, 20% of build per year (median maintenance cost in years 1 to 3): £85,000 x 20% = £17,000 and £90,000 x 20% = £18,000.
+Build: A-05 (85,000) for medium effort; SS-04 and SS-05 use the high-complexity estimate A-07 (170,000), because FA-12 is blank. Running = A-08, 20% of build per year (median maintenance cost in years 1 to 3): £85,000 x 20% = £17,000 and £170,000 x 20% = £34,000.
 
 | Opportunity | How the benefit is worked out | Time freed (£) | Cash benefit (£) |
 |---|---|---|---|
@@ -31,8 +31,8 @@ Each time figure assumes the activity is removed entirely. That is an upper boun
 | SS-01 Contact and promise status check | 2,785 | -99,215 | -97% | n/a (over 120) | -102,000 |
 | SS-02 Balance and status lookup | 2,785 | -99,215 | -97% | n/a (over 120) | -102,000 |
 | SS-03 Promise-to-pay capture with date | 1,516,665 | 1,414,665 | 1,387% | 0.8 | 1,398,000 |
-| SS-04 Plan selection for straightforward cases | 2,410,401 | 2,302,401 | 2,132% | 0.5 | 2,292,000 |
-| SS-05 Online payment with instant confirmation | 2,351 | -105,649 | -98% | n/a (over 120) | -108,000 |
+| SS-04 Plan selection for straightforward cases | 2,410,401 | 2,206,401 | 1,082% | 1.0 | 2,196,000 |
+| SS-05 Online payment with instant confirmation | 2,351 | -201,649 | -99% | n/a (over 120) | -204,000 |
 
 Net benefit = total benefit - year 1 cost. ROI = net benefit / year 1 cost. For SS-03, £1,414,665 / £102,000 = 1,387%. Payback = year 1 cost / (total benefit / 12). For SS-03, £102,000 / (£1,516,665 / 12) = 0.8 months. Payback is counted from go-live at the year-1 average rate; the 3 build months come first.
 
@@ -45,8 +45,8 @@ Time freed is capacity released, not cash (Daniel's answer 1): no overtime, agen
 | SS-01 | 0 | 0 | 102,000 | -102,000 | -99,215 |
 | SS-02 | 0 | 0 | 102,000 | -102,000 | -99,215 |
 | SS-03 | 0 | 1,500,000 | 102,000 | -102,000 | 1,414,665 |
-| SS-04 | 0 | 2,400,000 | 108,000 | -108,000 | 2,302,401 |
-| SS-05 | 0 | 0 | 108,000 | -108,000 | -105,649 |
+| SS-04 | 0 | 2,400,000 | 204,000 | -204,000 | 2,206,401 |
+| SS-05 | 0 | 0 | 204,000 | -204,000 | -201,649 |
 
 ## How to read this
 
