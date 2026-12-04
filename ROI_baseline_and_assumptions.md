@@ -20,8 +20,8 @@ Inputs for the ROI model in [ROI_model_reqs.md](./ROI_model_reqs.md). Observed f
 |---|---|---|---|---|---|
 | B-01 | Monthly recovery baseline | 8,000,000 | GBP per month | FA-09 (finance workbook) | Medium |
 | B-02 | Time spent on spreadsheet reconciliation | 101 (218.7 hours over the sample period; 1,458 activities, 19% of 1,153.8 logged hours) | hours per month | Tracker: `activity_type` = `spreadsheet_reconcile`, sum of `minutes_spent`, divided by 2.17 months (66 days, 1 Jan to 7 Mar 2026) | Medium |
-| B-03 | Activities with no follow-up date | 1,465 of 9,890 (14.8%); 192 of 1,195 promises to pay (16%) | activities | Tracker: blank `next_follow_up_date`. Compare FA-06 (14%). | Medium |
-| B-04 | Accounts with 2+ activities on the same day | 441 of 3,214 (13.7%) | accounts | Tracker: count by `account_id` and `activity_date` | Medium |
+| B-03 | Activities with no follow-up date | 675 (1,465 of 9,890 activities over the sample period, 14.8%; 192 of 1,195 promises to pay, 16%) | activities per month | Tracker: blank `next_follow_up_date`, divided by 2.17 months. By calendar month: Jan 688, Feb 729, Mar (1 to 7) 48. Compare FA-06 (14%). | Medium |
+| B-04 | Accounts with 2+ activities on the same day | 284 (617 of 3,214 accounts over the sample period, 19.2%; 664 account-days) | accounts per month | Tracker: count by `account_id` and `activity_date` after parsing the mixed ISO and dd/mm/yyyy dates, divided by 2.17 months. Account-days per month is about 306. By calendar month (account-days): Jan 308, Feb 320, Mar (1 to 7) 36. | Medium |
 | B-05 | Time spent on activities flagged as duplicates | 106 (230.1 hours over the sample period; 2,020 activities, 20% of logged hours, across 1,531 accounts) | hours per month | Tracker: `duplicate_check_flag` = Y, sum of `minutes_spent`, divided by 2.17 months. Overlaps B-02 (1,054 activities, 156.9 hours in the sample, about 72 hours per month) and may overlap B-04, so don't add them together. | Medium |
 
 ## Assumptions
