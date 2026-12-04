@@ -28,15 +28,14 @@ Inputs for the ROI model in [ROI_model_reqs.md](./ROI_model_reqs.md). Observed f
 
 | ID | assumption | value | unit | source | confidence |
 |---|---|---|---|---|---|
-| A-01 | Representative hourly cost | 22 | GBP per hour | FA-01 (finance workbook) | High |
-| A-02 | Share of cases that are straightforward | 38 (38% in FA-03) | % of cases | FA-03. The export flags 2,516 of 3,246 accounts (78%) as `self_service_candidate`, so test this one. | Medium |
-| A-03 | Time saved per straightforward case | 8 (18 minutes today, 10 target) | minutes | FA-04 and FA-05. The 10-minute figure is a target, not a measured result. | Medium |
-| A-04 | Recovery uplift from promise capture (SS-03) | 2.5 (4% for plan selection in FA-07) | % of monthly recoveries | FA-08 (finance estimate). Keep separate from hard savings and test low, base and high. | Low |
-| A-05 | Build cost, medium complexity | 85,000 (FA-12 high complexity is blank, so size it relatively) | GBP | FA-11 (product delivery estimate) | Medium |
-| A-06 | Build time and ramp-up | 3 build months, then 50% of benefit in months 4 to 6 and 100% after (7.5 full-benefit months in year 1) | months, % of benefit | Own estimate, using Daniel's phased-ramp answer. Discounting skipped at 12 months. | Low |
-| A-07 | Running cost | 15 | % of build cost per year | Own estimate. No run-cost source from finance. Charged for the full year as a conservative simplification. | Low |
-| A-08 | Build cost, large and medium-to-large (FA-12 is blank) | 150,000 (SS-04); 115,000 (SS-05) | GBP | Own estimate: SS-04 at about 1.75x FA-11; SS-05 midway between FA-11 and the SS-04 figure | Low |
-| A-09 | Split of duplicate-flagged status-check time between SS-01 and SS-02 | 50 / 50 | % each | Own estimate. Both fix the same re-contact problem, so the pool is shared to avoid double-counting. | Low |
+| A-01 | Representative hourly cost | 22 | GBP per hour | FA-01 | High |
+| A-02 | Share of cases that are straightforward | 38 | % of cases | FA-03 | Medium |
+| A-03 | Time saved per straightforward case | 8 | minutes | FA-04, FA-05 (target based) | Low |
+| A-04 | Recovery uplift from promise capture | 2.5 | % of monthly recoveries | FA-08 (estimate) | Low |
+| A-05 | Build cost, medium complexity | 85,000 | GBP | FA-11 | Medium |
+| A-06 | Build cost, low complexity | 45,000 | GBP | FA-10 | Medium |
+| A-07 | Build cost, high complexity | 90,000 | GBP | Estimation | Low |
+| A-08 | Running cost | 20 | % of build cost per year | Estimation, years 1 to 3 | Low |
 
 ## Notes
 
