@@ -1,6 +1,6 @@
 # Opportunities model
 
-Five self-service opportunities (SS-01 to SS-05, see [ss_candidate_table.md](./ss_candidate_table.md)) on the same terms. Inputs are in [ROI_baseline_and_assumptions.md](./ROI_baseline_and_assumptions.md) (B-, A- IDs) and [data/finance_assumptions.csv](./data/finance_assumptions.csv) (FA- IDs). Requirements are in [ROI_model_reqs.md](./ROI_model_reqs.md).
+Five self-service opportunities (SS-01 to SS-05, see [ss_candidate_table.md](./ss_candidate_table.md)) on the same terms. Inputs are in [ROI_baseline_and_assumptions.md](./ROI_baseline_and_assumptions.md) (B-, A- IDs) and [data/finance_assumptions.csv](../data/finance_assumptions.csv) (FA- IDs). Requirements are in [ROI_model_reqs.md](./ROI_model_reqs.md).
 
 Basis: year 1 = 3 build months, then 50% of benefit in months 4 to 6 and 100% after, so **7.5 months of full benefit** (Daniel's phased-ramp answer; own estimate, not in the assumptions table). No discounting. Time figures come from the tracker, which covers 3,214 of the 3,246 accounts in the export, converted to months at 2.17 months for the sample period.
 
