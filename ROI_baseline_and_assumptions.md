@@ -33,7 +33,10 @@ Inputs for the ROI model in [ROI_model_reqs.md](./ROI_model_reqs.md). Observed f
 | A-03 | Time saved per straightforward case | 8 (18 minutes today, 10 target) | minutes | FA-04 and FA-05. The 10-minute figure is a target, not a measured result. | Medium |
 | A-04 | Recovery uplift from promise capture (SS-03) | 2.5 (4% for plan selection in FA-07) | % of monthly recoveries | FA-08 (finance estimate). Keep separate from hard savings and test low, base and high. | Low |
 | A-05 | Build cost, medium complexity | 85,000 (FA-12 high complexity is blank, so size it relatively) | GBP | FA-11 (product delivery estimate) | Medium |
-| A-06 | Build time and ramp-up | 3 build months, then 50% of benefit in months 4 to 6 and 100% after | months, % of benefit | Own estimate, using Daniel's phased-ramp answer. Discounting skipped at 12 months. | Low |
+| A-06 | Build time and ramp-up | 3 build months, then 50% of benefit in months 4 to 6 and 100% after (7.5 full-benefit months in year 1) | months, % of benefit | Own estimate, using Daniel's phased-ramp answer. Discounting skipped at 12 months. | Low |
+| A-07 | Running cost | 15 | % of build cost per year | Own estimate. No run-cost source from finance. Charged for the full year as a conservative simplification. | Low |
+| A-08 | Build cost, large and medium-to-large (FA-12 is blank) | 150,000 (SS-04); 115,000 (SS-05) | GBP | Own estimate: SS-04 at about 1.75x FA-11; SS-05 midway between FA-11 and the SS-04 figure | Low |
+| A-09 | Split of duplicate-flagged status-check time between SS-01 and SS-02 | 50 / 50 | % each | Own estimate. Both fix the same re-contact problem, so the pool is shared to avoid double-counting. | Low |
 
 ## Notes
 

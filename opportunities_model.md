@@ -1,0 +1,62 @@
+# Opportunities model
+
+Five self-service opportunities (SS-01 to SS-05, see [ss_candidate_table.md](./ss_candidate_table.md)) on the same terms. Inputs are in [ROI_baseline_and_assumptions.md](./ROI_baseline_and_assumptions.md) (B-, A- IDs) and [data/finance_assumptions.csv](./data/finance_assumptions.csv) (FA- IDs). Requirements are in [ROI_model_reqs.md](./ROI_model_reqs.md).
+
+Basis: year 1 = 3 build months, then 50% of benefit in months 4 to 6 and 100% after, so **7.5 months of full benefit** (A-06). No discounting. Time figures come from the tracker, which covers 3,214 of the 3,246 accounts in the export, converted to months at 2.17 months for the sample period.
+
+## Opportunities
+
+| Opportunity | Build (£) | Running (£) | Year 1 cost (£) |
+|---|---|---|---|
+| SS-01 Contact and promise status check | 85,000 | 12,750 | 97,750 |
+| SS-02 Balance and status lookup | 85,000 | 12,750 | 97,750 |
+| SS-03 Promise-to-pay capture with date | 85,000 | 12,750 | 97,750 |
+| SS-04 Plan selection for straightforward cases | 150,000 | 22,500 | 172,500 |
+| SS-05 Online payment with instant confirmation | 115,000 | 17,250 | 132,250 |
+
+Build: FA-11 for medium effort; SS-04 and SS-05 are own estimates because FA-12 is blank (A-08). Running = 15% of build per year (A-07, own estimate).
+
+| Opportunity | How the benefit is worked out | Time freed (£) | Cash benefit (£) |
+|---|---|---|---|
+| SS-01 Contact and promise status check | Duplicate-flagged status checks outside reconciliation: 73.25 h in sample ÷ 2.17 = 33.75 h per month, 50% to SS-01 (A-09) = 16.88 h x 7.5 months x £22 (A-01) | 2,785 | 0 |
+| SS-02 Balance and status lookup | Same pool as SS-01, other 50%: 16.88 h x 7.5 months x £22 | 2,785 | 0 |
+| SS-03 Promise-to-pay capture with date | Time: B-02 101 h per month x 7.5 months x £22. Cash: £8,000,000 (B-01) x 2.5% (FA-08) = £200,000 per month x 7.5 months | 16,665 | 1,500,000 |
+| SS-04 Plan selection for straightforward cases | Time: 3,214 accounts ÷ 2.17 = 1,481 cases per month x 38% (A-02) x 84% (excludes the 16% with `risk_flag` = Y) = 473 cases x 8 min (A-03) / 60 = 63.0 h x 7.5 months x £22. Cash: £8,000,000 x 4% (FA-07) = £320,000 per month x 7.5 months | 10,401 | 2,400,000 |
+| SS-05 Online payment with instant confirmation | Calls that end in a promise to pay: 30.9 h in sample ÷ 2.17 = 14.25 h per month x 7.5 months x £22. No cash line: finance gives no uplift for online payment | 2,351 | 0 |
+
+Each time figure assumes the activity is removed entirely. That is an upper bound, because no take-up rate is available (FA-13 is blank), so real time freed would be lower.
+
+| Opportunity | Total benefit (£) | Net benefit (£) | ROI | Payback (months) | Net benefit, cash only (£) |
+|---|---|---|---|---|---|
+| SS-01 Contact and promise status check | 2,785 | -94,965 | -97% | n/a (over 120) | -97,750 |
+| SS-02 Balance and status lookup | 2,785 | -94,965 | -97% | n/a (over 120) | -97,750 |
+| SS-03 Promise-to-pay capture with date | 1,516,665 | 1,418,915 | 1,452% | 0.8 | 1,402,250 |
+| SS-04 Plan selection for straightforward cases | 2,410,401 | 2,237,901 | 1,297% | 0.9 | 2,227,500 |
+| SS-05 Online payment with instant confirmation | 2,351 | -129,899 | -98% | n/a (over 120) | -132,250 |
+
+Net benefit = total benefit - year 1 cost. ROI = net benefit / year 1 cost. For SS-03, £1,418,915 / £97,750 = 1,452%. Payback = year 1 cost / (total benefit / 12). For SS-03, £97,750 / (£1,516,665 / 12) = 0.8 months. Payback is counted from go-live at the year-1 average rate; the 3 build months come first.
+
+## Without the uplift (hard savings only)
+
+Time freed is capacity released, not cash (Daniel's answer 1): no overtime, agency or hiring cost leaves the bank, so hard cash savings are £0 for every opportunity. The only cash line is the finance uplift estimate (Low confidence).
+
+| Opportunity | Hard cash savings (£) | Uplift (£) | Year 1 cost (£) | Net, hard savings only (£) | Net, with uplift (£) |
+|---|---|---|---|---|---|
+| SS-01 | 0 | 0 | 97,750 | -97,750 | -94,965 |
+| SS-02 | 0 | 0 | 97,750 | -97,750 | -94,965 |
+| SS-03 | 0 | 1,500,000 | 97,750 | -97,750 | 1,418,915 |
+| SS-04 | 0 | 2,400,000 | 172,500 | -172,500 | 2,237,901 |
+| SS-05 | 0 | 0 | 132,250 | -132,250 | -129,899 |
+
+## How to read this
+
+- **The uplift drives the whole ranking.** Without it, no opportunity pays back. With it, SS-03 and SS-04 return far more than they cost. That uplift is a finance guess (FA-07, FA-08, Low confidence), taken here at full value and assumed to add together. The low, base and high sensitivity should test it.
+- **Time freed is small.** Even with every activity removed, the largest time benefit is about £16,700 over the year (SS-03). It is a capacity line, not cash.
+- **No double-counting.** All reconciliation time (including duplicate-flagged reconciliation, 1,054 of 1,458 activities) sits in SS-03. SS-01 and SS-02 share only the duplicate-flagged status checks that are not reconciliation. SS-04 and SS-05 draw on separate time (case handling and payment calls), though some overlap with status checks may remain.
+- **Benefits not priced, only described.**
+  - SS-01 and SS-02: one visible contact history and one status vocabulary (JTBD 5 to 7), fewer repeat contacts, and the groundwork the others depend on (PF-02).
+  - SS-03: fewer follow-ups with no date (B-03, 675 per month) and fewer late callbacks.
+  - SS-05: instant confirmation and less confusion between a promise and a payment.
+  - SS-01 and SS-02 are better judged as enablers for SS-03 and SS-04 than on their own return.
+- **Compliance.** SS-04 excludes the 16% of accounts with `risk_flag` = Y. Vulnerable, disputed and non-standard cases stay with representatives.
+- **Weakest inputs.** The running cost (A-07), the SS-04 and SS-05 build costs (A-08), the assumption that each activity is removed entirely, and the finance uplifts are all Low confidence.
