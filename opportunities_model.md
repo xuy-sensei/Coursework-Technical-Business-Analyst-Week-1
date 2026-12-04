@@ -30,11 +30,11 @@ Each time figure assumes the activity is removed entirely. That is an upper boun
 |---|---|---|---|---|---|
 | SS-01 Contact and promise status check | 5,570 | -96,430 | -95% | n/a (over 120) | -102,000 |
 | SS-02 Balance and status lookup | 0 | -102,000 | -100% | n/a | -102,000 |
-| SS-03 Promise-to-pay capture with date | 1,516,665 | 1,414,665 | 1,387% | 0.8 | 1,398,000 |
-| SS-04 Plan selection for straightforward cases | 2,410,401 | 2,206,401 | 1,082% | 1.0 | 2,196,000 |
+| SS-03 Promise-to-pay capture with date | 1,516,665 | 1,414,665 | 1,387% | 0.5 | 1,398,000 |
+| SS-04 Plan selection for straightforward cases | 2,410,401 | 2,206,401 | 1,082% | 0.6 | 2,196,000 |
 | SS-05 Online payment with instant confirmation | 2,351 | -201,649 | -99% | n/a (over 120) | -204,000 |
 
-Net benefit = total benefit - year 1 cost. ROI = net benefit / year 1 cost. For SS-03, £1,414,665 / £102,000 = 1,387%. Payback = year 1 cost / (total benefit / 12). For SS-03, £102,000 / (£1,516,665 / 12) = 0.8 months. Payback is counted from go-live at the year-1 average rate; the 3 build months come first.
+Net benefit = total benefit - year 1 cost. ROI = net benefit / year 1 cost. For SS-03, £1,414,665 / £102,000 = 1,387%. Payback = year 1 cost / (total benefit / 7.5). For SS-03, £102,000 / (£1,516,665 / 7.5) = £102,000 / £202,222 per month = 0.5 months. The 7.5 is the full-benefit months from the ramp, so payback counts months of live benefit at full run-rate; the 3 build months and the half-speed months come before it.
 
 ## Without the uplift (hard savings only)
 
